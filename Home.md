@@ -1,9 +1,18 @@
 # Notes on creating an interpolation tool
 1. We want to interpolate from one camera position and display scene time to another camera position and display scene time.
 
-2. Checking user/recordings/white cliffs of dover.osrectxt as an example, taking a "camera" line,
+2. Checking [user/recordings/white cliffs of dover.osrectxt](https://github.com/hn-88/openspace-scripts/blob/main/user/recordings/white%20cliffs%20of%20dover.osrectxt) as an example, taking a "camera" line,
 camera 1073.7 0.0553776 770081379.966 4002368.0463012 96499.4704563 4966105.2932419 0.4296178 0.6793493 0.5945727 0.0199097 27.81600189208984375 F Earth
 which is
 (type of entry, camera in this case) (time of the displayed scene) (time in the recording) (9 co-ords) and the Focus, Earth in this case.
 
-3. First step - the time co-ordinates. The time step between lines seems to be unequal. Checking using a csv created by replacing space with comma and opening in Google sheets, we get (todo)  
+3. First step - the time co-ordinates. The time step between lines seems to be unequal. Checking using a csv created by replacing space with comma and opening in Google sheets, we get a slightly jittery 3rd field, but approximately equal to the 2nd field when 1sec = 1sec. [(private GSheet)](https://docs.google.com/spreadsheets/d/1z1hvGlhSI55KrMVd3bivh0LjjZQP4qQG9ixib3Wx4uw/edit#gid=2079155697)
+Eg.
+-0.04 | -0.041277
+-0.04 | -0.039383
+-0.04 | -0.040683
+
+4. BTW, the internal time field in OpenSpace seems to be the [number of seconds since the year 2000](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/util/time.cpp#L88).
+
+5. The recording data [starts here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L243) in the code.
+  
