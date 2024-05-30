@@ -17,5 +17,7 @@ Eg.
 
 4. BTW, the internal time field in OpenSpace seems to be the [number of seconds since the year 2000](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/util/time.cpp#L88).
 
-5. The recording data [starts here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L243) in the code.
+5. The recording data [starts here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L243) in the code. Reading the code, the first three time fields seem to be timeOS, timeRec and timeSim. And timeSim is in the number of seconds since the year 2000 as noted above.
+
+6. The keyframe recording code, for the other fields, seems to [be here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L905) and further, the overloaded addkeyframe functions [here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L1829).
   
