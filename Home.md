@@ -2,8 +2,11 @@
 1. We want to interpolate from one camera position and display scene time to another camera position and display scene time.
 
 2. Checking [user/recordings/white cliffs of dover.osrectxt](https://github.com/hn-88/openspace-scripts/blob/main/user/recordings/white%20cliffs%20of%20dover.osrectxt) as an example, taking a "camera" line,
-camera 1073.7 0.0553776 770081379.966 4002368.0463012 96499.4704563 4966105.2932419 0.4296178 0.6793493 0.5945727 0.0199097 27.81600189208984375 F Earth
+
+`camera 1073.7 0.0553776 770081379.966 4002368.0463012 96499.4704563 4966105.2932419 0.4296178 0.6793493 0.5945727 0.0199097 27.81600189208984375 F Earth`
+
 which is
+
 (type of entry, camera in this case) (time of the displayed scene) (time in the recording) (9 co-ords) and the Focus, Earth in this case.
 
 3. First step - the time co-ordinates. The time step between lines seems to be unequal. Checking using a csv created by replacing space with comma and opening in Google sheets, we get a slightly jittery 3rd field, but approximately equal to the 2nd field when 1sec = 1sec. [(private GSheet)](https://docs.google.com/spreadsheets/d/1z1hvGlhSI55KrMVd3bivh0LjjZQP4qQG9ixib3Wx4uw/edit#gid=2079155697)
