@@ -11,9 +11,12 @@ which is
 
 3. First step - the time co-ordinates. The time step between lines seems to be unequal. Checking using a csv created by replacing space with comma and opening in Google sheets, we get a slightly jittery 3rd field, but approximately equal to the 2nd field when 1sec = 1sec. [(private GSheet)](https://docs.google.com/spreadsheets/d/1z1hvGlhSI55KrMVd3bivh0LjjZQP4qQG9ixib3Wx4uw/edit#gid=2079155697)
 Eg.
+```
 -0.04 | -0.041277
 -0.04 | -0.039383
 -0.04 | -0.040683
+```
+Later observation - the time interval between keyframes in the recording seems to be hardware dependent. On a machine without an Nvidia GPU, the interval was 0.2 sec instead of the 0.04 sec seen above for the accelerated machine. So it probably depends on the frame rate of playback, so for good smooth playback, we can probably aim for 0.04 or 0.016 for 60 fps etc. Or, since Openspace will anyway render the intermediate frames, can try with not interpolating at all!  
 
 4. BTW, the internal time field in OpenSpace seems to be the [number of seconds since the year 2000](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/util/time.cpp#L88).
 
