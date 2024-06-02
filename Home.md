@@ -21,5 +21,7 @@ Eg.
 
 6. The keyframe recording code, for the other fields, seems to [be here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L905) and further, the overloaded addkeyframe functions [here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L1829).
 
-7. For camera keyframes, the next fields are likely to be position as glm::dvec3 (3D vector of doubles) and then orientation as a 4D vector, etc. As seen in [struct CameraKeyframe](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/include/openspace/network/messagestructures.h#L48). It is this dvec3 which seems to be overflowing?! in the lines following line 1410 at [the zoom out recording](https://github.com/hn-88/openspace-scripts/blob/main/user/recordings/zoom-out-to-edge-of-univ.osrectxt).
+7. For camera keyframes, the next fields are likely to be position as glm::dvec3 (3D vector of doubles) and then orientation as a 4D vector, etc. As seen in [struct CameraKeyframe](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/include/openspace/network/messagestructures.h#L48). It is this dvec3 which seems to be overflowing?! in the lines following line 1410 at [the zoom out recording](https://github.com/hn-88/openspace-scripts/blob/main/user/recordings/zoom-out-to-edge-of-univ.osrectxt). - Apparently it is the Scale which was losing precision and going to zero - https://github.com/OpenSpace/OpenSpace/issues/3050#issuecomment-2143479126
+
+8. The position glm::dvec3 seems to be in metres, cartesian coords from the centre of the Earth, 
   
