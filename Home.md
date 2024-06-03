@@ -26,5 +26,9 @@ Later observation - the time interval between keyframes in the recording seems t
 
 7. For camera keyframes, the next fields are likely to be position as glm::dvec3 (3D vector of doubles) and then orientation as a 4D vector, etc. As seen in [struct CameraKeyframe](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/include/openspace/network/messagestructures.h#L48). It is this dvec3 which seems to be overflowing?! in the lines following line 1410 at [the zoom out recording](https://github.com/hn-88/openspace-scripts/blob/main/user/recordings/zoom-out-to-edge-of-univ.osrectxt). - Apparently it is the Scale which was losing precision and going to zero - https://github.com/OpenSpace/OpenSpace/issues/3050#issuecomment-2143479126
 
-8. The position glm::dvec3 seems to be in metres, cartesian coords from the centre of the Earth, 
+8. The position glm::dvec3 seems to be in metres, cartesian coords (from the centre of the Earth, if Earth is the object in focus.) 
+
+9. The angle glm::dquat is a [quaternion](https://www.3dgep.com/understanding-quaternions/) - q=[s,xi+yj+zk] 
+
+10. But we can simply create enough keyframes along our path so that we can just allow Openspace to interpolate all the values.
   
