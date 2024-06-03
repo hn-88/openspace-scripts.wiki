@@ -16,11 +16,11 @@ Eg.
 -0.04 | -0.039383
 -0.04 | -0.040683
 ```
-Later observation - the time interval between keyframes in the recording seems to be hardware dependent. On a machine without an Nvidia GPU, the interval was 0.2 sec instead of the 0.04 sec seen above for the accelerated machine. So it probably depends on the frame rate of playback, so for good smooth playback, we can probably aim for 0.04 or 0.016 for 60 fps etc. Or, since Openspace will anyway render the intermediate frames, can try with not interpolating at all!  
+Later observation - the time interval between keyframes in the recording seems to be hardware dependent. On a machine without an Nvidia GPU, the interval was 0.2 sec instead of the 0.04 sec seen above for the accelerated machine. So it probably depends on the frame rate of playback, so for good smooth playback, we can probably aim for 0.04 or 0.016 for 60 fps etc. Or, since Openspace will anyway render the intermediate frames, can try with not interpolating at all! Actually, we do need to put some extra keyframes, interpolating with cylindrical co-ords, otherwise Openspace will "move the camera through the Earth" due to linear interpolation. 
 
 4. BTW, the internal time field in OpenSpace seems to be the [number of seconds since the year 2000](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/util/time.cpp#L88).
 
-5. The recording data [starts here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L243) in the code. Reading the code, the first three time fields seem to be timeOS, timeRec and timeSim. And timeSim is in the number of seconds since the year 2000 as noted above.
+5. The recording data [starts here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L243) in the code. Reading the code, the first three time fields seem to be timeOS, timeRec and timeSim. And timeSim is in the number of seconds since the year 2000 as noted above. timeRec is in number of seconds of "playback time." timeOS seems to be time since OpenSpace was started, in seconds.
 
 6. The keyframe recording code, for the other fields, seems to [be here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L905) and further, the overloaded addkeyframe functions [here](https://github.com/OpenSpace/OpenSpace/blob/bb032489521eee834c5bfa41b76a6e01ccafab6e/src/interaction/sessionrecording.cpp#L1829).
 
