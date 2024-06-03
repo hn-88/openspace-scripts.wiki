@@ -9,6 +9,8 @@ which is
 
 (type of entry, camera in this case) (time of OS) (time in the recording) (time of the displayed scene) (8 co-ords) and the Focus, Earth in this case.
 
+Later note: this is explained very well in the documentation, https://docs.openspaceproject.com/en/releases-v0.20.0/content/session-recording.html#ascii-file-format
+
 3. First step - the time co-ordinates. The time step between lines seems to be unequal. Checking using a csv created by replacing space with comma and opening in Google sheets, we get a slightly jittery 3rd field, but approximately equal to the 2nd field when 1sec = 1sec. [(private GSheet)](https://docs.google.com/spreadsheets/d/1z1hvGlhSI55KrMVd3bivh0LjjZQP4qQG9ixib3Wx4uw/edit#gid=2079155697)
 Eg.
 ```
