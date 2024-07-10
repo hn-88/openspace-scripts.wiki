@@ -1,4 +1,5 @@
 # Notes on creating an interpolation tool
+### The interpolation tool is located at https://github.com/hn-88/OSREC-interp/
 1. We want to interpolate from one camera position and display scene time to another camera position and display scene time.
 
 2. Checking [user/recordings/white cliffs of dover.osrectxt](https://github.com/hn-88/openspace-scripts/blob/main/user/recordings/white%20cliffs%20of%20dover.osrectxt) as an example, taking a "camera" line,
